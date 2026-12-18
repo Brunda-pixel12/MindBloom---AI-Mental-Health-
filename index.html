@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf5ed">
+<title>MindBloom | Your wellbeing companion</title>
+<style>
+:root{--green:#287653;--deep:#174b36;--mint:#e8f4eb;--bg:#f3f8f3;--ink:#20362b;--muted:#64766b;--line:#dce9df;--white:#fff;--shadow:0 14px 40px #174b3610}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:linear-gradient(140deg,#f4faf4,#eef7f1 55%,#f3f1fa);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:#f7fbf5ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{max-width:1200px;margin:auto;padding:13px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850}.logo{width:40px;height:40px;display:grid;place-items:center;background:#d9eddf;border-radius:15px;font-size:23px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}nav a{color:var(--deep);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:650;font-size:14px}nav a:hover{background:#e5f1e7}
+select,input,textarea,button{font:inherit}select,input,textarea{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;color:var(--ink);width:100%}button{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:white;font-weight:750;cursor:pointer}button.secondary{background:#e4f1e7;color:var(--deep)}button:disabled{opacity:.55;cursor:wait}
+main{max-width:1200px;margin:auto;padding:12px 22px 50px}.hero{padding:34px 0 28px}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:800}h1{font-size:clamp(32px,5vw,54px);line-height:1.1;max-width:760px;margin:8px 0 12px;letter-spacing:-.03em}.hero p{max-width:720px;color:var(--muted);margin:0;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:18px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);margin-bottom:16px;scroll-margin-top:100px}h2{font-size:20px;margin:0 0 4px}h3{margin:8px 0}.muted{font-size:13px;color:var(--muted);margin:0 0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#eef4ef;color:#52685a}.tab.active{background:var(--green);color:white}
+.chat{height:350px;overflow:auto;background:#f8fbf8;border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:11px 13px;border-radius:15px;white-space:pre-wrap}.bot{align-self:flex-start;background:#e6f2e9;border-bottom-left-radius:4px}.user{align-self:flex-end;background:#eeeafa;border-bottom-right-radius:4px}.composer{display:flex;gap:8px;margin-top:10px}.composer input{flex:1;min-width:0}.notice{font-size:12px;color:#6a5a36;background:#fff8e9;border:1px solid #f0dfb9;padding:11px;border-radius:13px;margin-top:12px}
+.stack{display:grid;gap:0}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:13px;font-weight:750;color:#53685a}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin:12px 0}.check input{margin-top:3px;width:auto;accent-color:var(--green)}
+.plan{background:#f0f7f1;border-radius:14px;padding:12px;margin-top:12px}.plan p{margin:6px 0}.alert{display:none;background:#fff0ed;border:2px solid #d96d59;padding:15px;border-radius:16px;margin:12px 0}.alert.show{display:block}.alert h3{color:#963b2c;margin:0 0 6px}.status{font-size:13px;color:var(--muted);margin-top:8px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+a.call{display:inline-block;text-decoration:none;background:#fff0ed;color:#873d30;padding:9px 12px;border-radius:11px;font-weight:750;margin:4px 5px 0 0}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.moodbtn{background:#f0f7f1;color:var(--deep);border:1px solid var(--line);padding:12px 5px}.moodbtn.selected{background:#dcefe1;outline:2px solid var(--green)}.breath{background:radial-gradient(circle,#dff2e3,#f7fbf7 68%);border-radius:18px;padding:24px;text-align:center}.orb{height:120px;width:120px;border-radius:50%;background:#9cc9a9;margin:14px auto;display:grid;place-items:center;color:#174b36;font-weight:800;transition:transform 4s ease}.orb.inhale{transform:scale(1.22)}.journal-list{display:grid;gap:8px;margin-top:12px}.entry{background:#f6faf6;border:1px solid var(--line);border-radius:12px;padding:10px}.entry small{color:var(--muted)}.helpgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.helpitem{background:#f3f8f3;padding:13px;border-radius:14px}.helpitem a{color:var(--deep);font-weight:800}.section-title{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.head{padding:10px 14px;flex-wrap:wrap}.head nav{order:3;width:100%;justify-content:flex-start;overflow:auto;flex-wrap:nowrap}.head nav a{white-space:nowrap}main{padding:8px 14px 35px}.hero{padding-top:22px}.chat{height:320px}}
+@media(max-width:420px){.helpgrid{grid-template-columns:1fr}.moods{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo">🌱</div>MindBloom</div>
+<nav aria-label="Main navigation"><a href="#companion">AI companion</a><a href="#moodCheck">Mood check-in</a><a href="#calm">Calm corner</a><a href="#journal">Journal</a><a href="#help">Get help</a></nav>
+<label class="muted">Language <select id="language" style="width:auto"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select></label></div></header>
+<main>
+<section class="hero"><div class="eyebrow">A calmer space to pause, reflect and grow</div><h1 id="heroTitle">You don't have to figure everything out today.</h1><p id="heroDesc">Talk things through, check in with yourself, take a calming pause, and move forward one small step at a time.</p></section>
+<div class="grid">
+<div>
+<section class="card" id="companion"><h2>💬 Your AI companion</h2><p class="muted">A supportive space to talk. Choose student mode for academic pressure and burnout support.</p>
+<div class="tabs"><button class="tab active" id="generalTab" onclick="setMode('general')">Wellness chat</button><button class="tab" id="studentTab" onclick="setMode('student')">🎓 Student mode</button></div>
+<div id="chat" class="chat" aria-live="polite"><div class="bubble bot" id="welcome">Hello 🌿 I'm here to listen. What has been on your mind today?</div></div>
+<div class="alert" id="riskAlert" role="alert"><h3 id="riskTitle">Your safety matters. Let's get support now.</h3><p id="riskText">Please move near a trusted person now. If you may act on these thoughts or are in immediate danger, call emergency services.</p><a class="call" href="tel:112">Call India emergency 112</a><a class="call" href="tel:14416">Tele-MANAS 14416</a><p class="status" id="alertStatus"></p></div>
+<div class="composer"><input id="message" placeholder="Type what is on your mind..." aria-label="Message" onkeydown="if(event.key==='Enter')sendMessage()"><button id="send" onclick="sendMessage()">Send</button></div>
+<p class="notice">MindBloom is a student prototype, not a therapist or emergency service. AI and automated safety checks can make mistakes. If you are in immediate danger, call 112 (India).</p>
+</section>
+<section class="card" id="moodCheck"><div class="section-title"><h2>🌤️ Mood check-in</h2></div><p class="muted">Choose the feeling closest to yours right now. There is no right or wrong answer.</p>
+<div class="moods"><button class="moodbtn" onclick="chooseMood('Calm',this)">😌 Calm</button><button class="moodbtn" onclick="chooseMood('Happy',this)">😊 Happy</button><button class="moodbtn" onclick="chooseMood('Stressed',this)">😣 Stressed</button><button class="moodbtn" onclick="chooseMood('Anxious',this)">😟 Anxious</button><button class="moodbtn" onclick="chooseMood('Sad',this)">😔 Sad</button><button class="moodbtn" onclick="chooseMood('Exhausted',this)">😴 Exhausted</button></div>
+<div id="moodReply" class="plan" aria-live="polite">Your reflection will appear here after you choose a mood.</div>
+</section>
+<section class="card" id="calm"><h2>🧘 Calm corner</h2><p class="muted">Try a gentle breathing exercise. Follow the circle: breathe in as it grows, breathe out as it shrinks.</p>
+<div class="breath"><div id="breathLabel">Ready when you are</div><div class="orb" id="orb">Breathe</div><div id="breathCount" class="status">A short pause can help you reset.</div><button id="breathButton" onclick="toggleBreathing()">Start breathing</button></div>
+<div class="plan"><b>5–4–3–2–1 grounding</b><p>Name 5 things you see, 4 things you feel, 3 things you hear, 2 things you smell, and 1 thing you taste. Go slowly; you can stop whenever you wish.</p></div>
+</section>
+<section class="card" id="journal"><h2>📔 Personal journal</h2><p class="muted">Write a thought, a worry, or one small win from today. Entries are saved in this browser on this device.</p>
+<textarea id="journalText" rows="4" placeholder="Today, I am feeling..."></textarea><button style="margin-top:9px" onclick="saveJournal()">Save journal entry</button><div id="journalStatus" class="status"></div><div id="journalEntries" class="journal-list"></div>
+</section>
+</div>
+<aside class="stack">
+<section class="card"><h2>🎓 Student reset plan</h2><p class="muted">A realistic sequence for academic stress, pressure and burnout.</p>
+<div class="field"><label for="challenge">What is hardest today?</label><select id="challenge"><option value="overwhelmed">Too many tasks / overwhelmed</option><option value="exam">Exam fear or pressure</option><option value="procrastination">Procrastination / cannot start</option><option value="burnout">Exhaustion / burnout</option><option value="focus">Difficulty focusing</option></select></div>
+<div class="field"><label for="studyTime">Realistic study time today</label><select id="studyTime"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></div>
+<button class="secondary" style="width:100%" onclick="createPlan()">Create my plan</button><div id="plan" class="status">Your plan will appear here.</div>
+</section>
+<section class="card"><h2>🛟 Trusted contact alerts</h2><p class="muted">Optional. Register a trusted person who knows and agrees to receive a check-in SMS if the server's safety assessment detects high risk.</p>
+<div class="field"><label for="contactName">Contact name</label><input id="contactName" placeholder="e.g. Parent or trusted friend"></div>
+<div class="field"><label for="contactPhone">Phone number (with country code)</label><input id="contactPhone" type="tel" placeholder="+919876543210"></div>
+<label class="check"><input type="checkbox" id="consent"><span>I have informed this person and have their permission. I agree to the described alert being sent if high risk is detected.</span></label>
+<button class="secondary" style="width:100%" onclick="saveSettings()">Save safety settings</button><div id="contactStatus" class="status">No contact configured in this session.</div>
+</section>
+<section class="card" id="help"><h2>🤝 Get help</h2><p class="muted">You deserve support from real people, too. If you feel unsafe, don't stay alone.</p>
+<div class="helpgrid">
+<div class="helpitem"><b>Immediate emergency</b><p>India emergency services</p><a href="tel:112">Call 112</a></div>
+<div class="helpitem"><b>Mental health support</b><p>Tele-MANAS, India</p><a href="tel:14416">Call 14416</a></div>
+<div class="helpitem"><b>Trusted person</b><p>Reach out to a friend, family member, teacher or counsellor.</p></div>
+<div class="helpitem"><b>Professional support</b><p>Consider a qualified mental-health professional if distress continues or feels difficult to manage.</p></div>
+</div><p class="notice">If you are in immediate danger or have already harmed yourself, call 112 or go to the nearest emergency department now. Do not wait for a reply from this website.</p>
+</section>
+</aside></div>
+<div class="footer">MindBloom prototype • Green theme • Mood, journal and calm tools are self-help features, not medical care. Journal entries remain in this browser unless you clear its data.</div>
+</main>
+<script>
+let mode='general',history=[],contactToken=null,breathTimer=null,breathStep=0,breathSeconds=0;
+const $=id=>document.getElementById(id);
+const langNames={en:'English',kn:'Kannada',hi:'Hindi'};
+const translations={
+en:{welcome:"Hello 🌿 I'm here to listen. What has been on your mind today?",placeholder:"Type what is on your mind...",send:"Send"},
+kn:{welcome:"ನಮಸ್ಕಾರ 🌿 ನಿಮ್ಮ ಮಾತು ಕೇಳಲು ನಾನು ಇಲ್ಲಿದ್ದೇನೆ. ಇಂದು ನಿಮ್ಮ ಮನಸ್ಸಿನಲ್ಲಿ ಏನಿದೆ?",placeholder:"ನಿಮ್ಮ ಮನಸ್ಸಿನಲ್ಲಿರುವುದನ್ನು ಬರೆಯಿರಿ...",send:"ಕಳುಹಿಸಿ"},
+hi:{welcome:"नमस्ते 🌿 मैं आपकी बात सुनने के लिए यहाँ हूँ। आज आपके मन में क्या चल रहा है?",placeholder:"जो मन में है, लिखें...",send:"भेजें"}
+};
+$('language').addEventListener('change',()=>{const t=translations[$('language').value];$('welcome').textContent=t.welcome;$('message').placeholder=t.placeholder;$('send').textContent=t.send;document.documentElement.lang=$('language').value;});
+function setMode(m){mode=m;$('generalTab').classList.toggle('active',m==='general');$('studentTab').classList.toggle('active',m==='student');addBubble('bot',m==='student'?'Student mode is on. Tell me what feels most difficult about studies right now.':'Wellness chat is on. What would you like to talk about?');}
+function addBubble(who,text){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;}
+async function sendMessage(){const input=$('message'),message=input.value.trim();if(!message)return;input.value='';addBubble('user',message);history.push({role:'user',content:message});$('send').disabled=true;
+try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history,language:$('language').value,mode,contact:contactToken?{token:contactToken,consent:true}:null})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Unable to connect to the AI service.');addBubble('bot',data.reply);history.push({role:'assistant',content:data.reply});if(data.riskLevel==='high'){$('riskAlert').classList.add('show');$('alertStatus').textContent=data.notificationSent?'A check-in SMS was sent to your registered trusted contact.':(data.notificationError||'No SMS confirmation received. Please contact someone directly.');$('riskAlert').scrollIntoView({behavior:'smooth',block:'center'});}}
+catch(e){addBubble('bot','I could not connect to the AI server: '+e.message+' Please check that the backend is running and your API key is configured.');}
+finally{$('send').disabled=false;input.focus();}}
+function createPlan(){const c=$('challenge').value,t=Number($('studyTime').value);const names={overwhelmed:'Too many tasks',exam:'Exam pressure',procrastination:'Getting started',burnout:'Burnout / exhaustion',focus:'Focus difficulty'};const blocks=Math.max(1,Math.floor(t/25));$('plan').innerHTML=`<div class="plan"><b>Your gentle plan — ${names[c]}</b><p><b>1. Reset (5 min):</b> Drink water, take a few slow breaths and clear your study space.</p><p><b>2. Choose (5 min):</b> Write down everything on your mind. Circle only one important task.</p><p><b>3. Begin:</b> Work for ${Math.min(25,t)} minutes on one small part. Make the first step easy.</p><p><b>4. Pause (5–10 min):</b> Stand up, stretch and rest your eyes.</p><p><b>5. Continue gently:</b> Repeat a short focus block up to ${blocks} time(s), only if you have energy.</p><p><b>6. Close:</b> Note one thing completed and one next step. Protect meals and sleep.</p><p>You are more than your marks. Adjust this plan to your needs.</p></div>`;}
+const moodTips={Calm:'Notice what is helping you feel calm. Can you make room for it again tomorrow?',Happy:'Pause and enjoy this moment. What helped create this feeling?',Stressed:'Choose one task you can simplify or postpone. You do not have to do everything at once.',Anxious:'Place both feet on the floor. Breathe out slowly and name five things you can see.',Sad:'Be gentle with yourself. Consider reaching out to someone safe today.',Exhausted:'Rest is important. Could you pause, drink water and eat something if you need to?'};
+function chooseMood(m,btn){document.querySelectorAll('.moodbtn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');$('moodReply').textContent=m+': '+moodTips[m];try{const log=JSON.parse(localStorage.getItem('mb_moods')||'[]');log.unshift({mood:m,date:new Date().toLocaleString()});localStorage.setItem('mb_moods',JSON.stringify(log.slice(0,30)));}catch(e){}}
+function toggleBreathing(){if(breathTimer){clearInterval(breathTimer);breathTimer=null;$('breathButton').textContent='Start breathing';$('breathLabel').textContent='Paused';$('orb').className='orb';return;}breathStep=0;breathSeconds=0;$('breathButton').textContent='Stop exercise';breathCycle();breathTimer=setInterval(()=>{breathSeconds++;if(breathSeconds%4===0){breathStep++;breathCycle();}if(breathSeconds>=64){clearInterval(breathTimer);breathTimer=null;$('breathButton').textContent='Start again';$('breathLabel').textContent='Exercise complete';$('breathCount').textContent='Well done for taking a pause.';$('orb').className='orb';}},1000);}
+function breathCycle(){const inhale=breathStep%2===0;$('breathLabel').textContent=inhale?'Breathe in gently':'Breathe out slowly';$('breathCount').textContent=`Cycle ${Math.floor(breathStep/2)+1} of 8 • Stop whenever you need`;$('orb').className=inhale?'orb inhale':'orb';}
+function saveJournal(){const text=$('journalText').value.trim();if(!text){$('journalStatus').textContent='Write something before saving.';return;}try{const entries=JSON.parse(localStorage.getItem('mb_journal')||'[]');entries.unshift({text,date:new Date().toLocaleString()});localStorage.setItem('mb_journal',JSON.stringify(entries.slice(0,50)));$('journalText').value='';$('journalStatus').textContent='Saved on this device.';renderJournal();}catch(e){$('journalStatus').textContent='Could not save. Check browser storage settings.';}}
+function renderJournal(){try{const entries=JSON.parse(localStorage.getItem('mb_journal')||'[]');$('journalEntries').innerHTML='';entries.forEach((e,i)=>{const d=document.createElement('div');d.className='entry';const date=document.createElement('small');date.textContent=e.date;const p=document.createElement('p');p.textContent=e.text;p.style.margin='5px 0';d.append(date,p);$('journalEntries').appendChild(d);});}catch(e){}}
+async function saveSettings(){const name=$('contactName').value.trim(),phone=$('contactPhone').value.trim(),consent=$('consent').checked;if(!name||!phone||!consent){$('contactStatus').textContent='Enter a name and phone number, and tick the consent box.';return;}try{const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,consent})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Could not save contact');contactToken=data.contactToken;$('contactStatus').textContent='Trusted contact registered for this server session.';}catch(e){$('contactStatus').textContent=e.message+' (The backend must be running.)';}}
+renderJournal();
+</script></body></html>
